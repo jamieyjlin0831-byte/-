@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>長輩日常認知能力觀察平台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+    body {
+      background-color: #F7F6F2;
+      color: #2C3E50;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+    }
+    .container {
+      background-color: #FFFFFF;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+    .top-bar {
+      background-color: #EDF2F4;
+      color: #1F2D3D;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #1A252F;
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #1A252F;
+      text-align: left;
+    }
+    p.subtitle {
+      font-size: 17px;
+      color: #5D6D7E;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .disclaimer {
+      font-size: 13px;
+      color: #5D6D7E;
+      background-color: #F8F9F9;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      line-height: 1.5;
+      text-align: left;
+      border: 1px solid #E5E8E8;
+    }
+    .emergency-box {
+      font-size: 14px;
+      color: #7B241C;
+      background-color: #FDEDEC;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      line-height: 1.5;
+      text-align: left;
+      border: 1px solid #F5B7B1;
+    }
+    .nav-btn {
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 19px;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+      gap: 10px;
+    }
+    .bg-green { background-color: #2E6B5E; }
+    .bg-blue { background-color: #345B76; }
+    .bg-teal { background-color: #3B7A75; }
+    .bg-amber { background-color: #8A6228; }
+    .bg-slate { background-color: #5D6D7E; }
+    .btn-back {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background-color: #EAECEE;
+      color: #2C3E50;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: 2px solid #D5DBDB;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #5D6D7E;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .badge {
+      font-size: 13px;
+      background-color: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: normal;
+      flex-shrink: 0;
+    }
+    .panel {
+      background-color: #F8F9F9;
+      border: 2px solid #E5E8E8;
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .level-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .level-btn {
+      flex: 1;
+      padding: 12px 8px;
+      font-size: 17px;
+      font-weight: bold;
+      border: 2px solid #BDC3C7;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      color: #2C3E50;
+      cursor: pointer;
+    }
+    .level-btn.active {
+      border-color: #345B76;
+      background-color: #EBF5FB;
+      color: #21618C;
+    }
+    .signal-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 21px;
+      font-weight: bold;
+      color: #FFFFFF;
+      background-color: #BDC3C7;
+    }
+    .sig-wait { background-color: #95A5A6; }
+    .sig-go { background-color: #27AE60; }
+    .sig-stop { background-color: #C0392B; }
+    .sig-warn { background-color: #D68910; }
+
+    .action-big {
+      width: 100%;
+      padding: 18px 16px;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      background-color: #2E6B5E;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .grid-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .item-btn {
+      padding: 16px 10px;
+      font-size: 19px;
+      font-weight: bold;
+      border: 2px solid #BDC3C7;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #2C3E50;
+      cursor: pointer;
+    }
+    .item-btn.chosen {
+      border-color: #2E6B5E;
+      background-color: #E8F8F5;
+      color: #1E8449;
+    }
+    .memory-display {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1A252F;
+      padding: 18px;
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      border: 2px dashed #345B76;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .feedback-text {
+      font-size: 17px;
+      font-weight: bold;
+      color: #2E6B5E;
+      margin-top: 14px;
+      min-height: 26px;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .record-box {
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .record-item {
+      padding: 10px 6px;
+      border-bottom: 1px solid #E5E8E8;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .ad8-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #E5E8E8;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .ad8-item input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    canvas {
+      display: block;
+      margin: 12px auto;
+      border: 2px solid #BDC3C7;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      touch-action: none;
+      max-width: 100%;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .clock-thumb {
+      background: #FFFFFF;
+      border: 1px solid #D5DBDB;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 13px;
+      color: #5D6D7E;
+    }
+    .clock-thumb img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .reminder-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .reminder-row input[type="time"] {
+      font-size: 18px;
+      padding: 8px 12px;
+      border: 2px solid #BDC3C7;
+      border-radius: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar" id="clock-bar">載入日期時間中...</div>
+
+    <!-- 主選單 -->
+    <div id="screen-home">
+      <h1>日常認知能力觀察平台</h1>
+      <p class="subtitle">結合小練習、生活觀察、畫鐘留存與行事曆提醒，陪伴長期追蹤：</p>
+
+      <button class="nav-btn bg-green" onclick="initGoNoGo()">
+        <span>1. 專注力與反應抑制</span>
+        <span class="badge">綠燈才按</span>
+      </button>
+
+      <button class="nav-btn bg-blue" onclick="openMemorySetup()">
+        <span>2. 短期記憶與順序回想</span>
+        <span class="badge">3 / 4 項</span>
+      </button>
+
+      <button class="nav-btn bg-teal" onclick="initCategory()">
+        <span>3. 執行功能與生活分類</span>
+        <span class="badge">10 組情境</span>
+      </button>
+
+      <button class="nav-btn bg-amber" onclick="openObserve()">
+        <span>4. 生活觀察、畫鐘與提醒</span>
+        <span class="badge">AD-8 / ICS</span>
+      </button>
+
+      <button class="nav-btn bg-slate" onclick="showRecords()">
+        <span>查看日常觀察紀錄表</span>
+        <span class="badge">家屬追蹤</span>
+      </button>
+
+      <div class="disclaimer">
+        ※ 說明：本系統僅供日常認知互動與生活觀察紀錄使用，無法作為醫療診斷依據。若發現持續變化或影響日常生活，請諮詢神經內科、精神科、老年醫學科或記憶門診專業醫師。
+      </div>
+      <div class="emergency-box">
+        ※ 急性狀況提醒：若出現突然意識混亂、嗜睡、突發半側無力或講話不清等急性變化，或有自傷念頭，請立即就醫或求助（台灣可撥打 <strong>119</strong> 緊急救護，或 <strong>1925</strong> 依舊愛我安心專線）。
+      </div>
+    </div>
+
+    <!-- 1. 專注力與反應抑制 -->
+    <div id="screen-gonogo" class="hidden">
+      <h1>1. 專注力與反應抑制</h1>
+      <p class="subtitle" id="gng-progress">第 1 / 5 題｜只有「綠色通行」才按，紅燈與黃燈不要按</p>
+      <div class="panel" style="text-align: center;">
+        <div class="signal-box sig-wait" id="gng-circle">準備中</div>
+        <p id="gng-msg" style="font-size:17px; color:#5D6D7E;">請注意畫面顏色變化...</p>
+      </div>
+      <button class="action-big" id="gng-action-btn" onclick="pressGoNoGo()">綠色通行時按我</button>
+      <button class="action-big hidden" id="gng-retry-btn" style="padding:14px; font-size:19px; margin-top:10px;" onclick="initGoNoGo()">再練習一輪</button>
+      <button class="btn-back" onclick="goHome()">返回主選單</button>
+    </div>
+
+    <!-- 2. 短期記憶順序回想 -->
+    <div id="screen-memory" class="hidden">
+      <h1>2. 短期記憶順序回想</h1>
+      <div class="level-row">
+        <button class="level-btn active" id="lvl-3" onclick="setMemoryCount(3)">記 3 個物品</button>
+        <button class="level-btn" id="lvl-4" onclick="setMemoryCount(4)">記 4 個物品</button>
+      </div>
+      <p class="subtitle" id="mem-instruction">按「開始出題」後，記住物品出現的順序：</p>
+      <div class="panel">
+        <div class="memory-display" id="mem-cards">準備出題</div>
+        <button class="action-big" id="mem-start-btn" style="padding:14px; font-size:19px;" onclick="runMemoryRound()">開始出題</button>
+        <div class="grid-options hidden" id="mem-options"></div>
+        <p class="feedback-text" id="mem-status"></p>
+      </div>
+      <button class="btn-back" onclick="goHome()">返回主選單</button>
+    </div>
+
+    <!-- 3. 執行功能與生活分類 -->
+    <div id="screen-category" class="hidden">
+      <h1>3. 執行功能與生活分類</h1>
+      <p class="subtitle" id="cat-question">請選出 2 個生活物品：</p>
+      <div class="panel">
+        <div class="grid-options" id="cat-options"></div>
+        <p class="feedback-text" id="cat-status"></p>
+        <button class="action-big hidden" id="cat-next-btn" style="padding:14px; font-size:19px; margin-top:12px;" onclick="initCategory()">再換一題情境</button>
+      </div>
+      <button class="btn-back" onclick="goHome()">返回主選單</button>
+    </div>
+
+    <!-- 4. 生活觀察、畫鐘留存與行事曆提醒 -->
+    <div id="screen-observe" class="hidden">
+      <h1>4. 生活觀察、畫鐘與提醒</h1>
+
+      <div class="panel">
+        <h2>AD-8 生活變化觀察（建議由熟悉日常的家人填寫）</h2>
+        <p style="font-size:15px; color:#5D6D7E; margin-bottom:10px;">勾選近幾年是否有因思考或記憶問題造成的改變：</p>
+        <div id="ad8-list"></div>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="ad8-count-text">目前勾選：0 / 8 項</strong>
+          <button class="action-big" style="width:auto; padding:10px 18px; font-size:17px;" onclick="saveAd8Log()">儲存觀察紀錄</button>
+        </div>
+        <div id="ad8-note" class="disclaimer hidden"></div>
+      </div>
+
+      <div class="panel">
+        <h2>畫鐘留存小挑戰（目標：11 點 10 分）</h2>
+        <p style="font-size:15px; color:#5D6D7E;">畫出圓鐘面、數字 1～12 與 11 點 10 分指針後可留存：</p>
+        <canvas id="clock-canvas" width="280" height="280"></canvas>
+        <div style="display:flex; gap:10px;">
+          <button class="action-big" style="padding:12px; font-size:17px;" onclick="saveClockLog()">儲存時鐘圖</button>
+          <button class="btn-clear" style="margin-top:0; width:auto; padding:12px 16px;" onclick="clearClockCanvas()">清除</button>
+        </div>
+        <div id="clock-gallery" class="gallery"></div>
+      </div>
+
+      <div class="panel">
+        <h2>每日練習行事曆提醒（.ics）</h2>
+        <p style="font-size:15px; color:#5D6D7E;">設定每天提醒時間並下載 <code>.ics</code> 檔，匯入手機或電腦行事曆：</p>
+        <div class="reminder-row">
+          <label for="ics-time">時間：</label>
+          <input type="time" id="ics-time" value="09:30">
+          <button class="action-big" style="width:auto; padding:10px 18px; font-size:17px;" onclick="downloadDailyIcs()">下載 .ics</button>
+        </div>
+      </div>
+
+      <button class="btn-back" onclick="goHome()">返回主選單</button>
+    </div>
+
+    <!-- 5. 日常觀察紀錄表 -->
+    <div id="screen-records" class="hidden">
+      <h1>日常認知觀察紀錄表</h1>
+      <p class="subtitle">記錄每次練習與觀察時間，方便追蹤長期變化</p>
+      <div class="panel record-box" id="record-list"></div>
+      <button class="btn-clear" onclick="exportRecordsJson()">匯出 JSON 紀錄檔</button>
+      <button class="btn-clear" onclick="clearRecords()">清除目前紀錄</button>
+      <button class="btn-back" onclick="goHome()">返回主選單</button>
+    </div>
+  </div>
+
+  <script>
+    const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+    function refreshClock() {
+      const d = new Date();
+      const h = String(d.getHours()).padStart(2, '0');
+      const m = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('clock-bar').innerText =
+        `今天是 ${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（星期${weekDays[d.getDay()]}） ${h}:${m}`;
+    }
+    refreshClock();
+    setInterval(refreshClock, 60000);
+
+    function speak(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const msg = new SpeechSynthesisUtterance(text);
+          msg.lang = 'zh-TW';
+          msg.rate = 0.92;
+          window.speechSynthesis.speak(msg);
+        }
+      } catch (e) {}
+    }
+
+    let activeTimer = null;
+    function switchScreen(id) {
+      clearTimeout(activeTimer);
+      ['screen-home', 'screen-gonogo', 'screen-memory', 'screen-category', 'screen-observe', 'screen-records'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function goHome() {
+      switchScreen('screen-home');
+    }
+
+    function saveObservation(type, detail) {
+      try {
+        const d = new Date();
+        const stamp = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        const list = JSON.parse(localStorage.getItem('cog_obs_logs') || '[]');
+        list.unshift({ time: stamp, type: type, detail: detail });
+        localStorage.setItem('cog_obs_logs', JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    // ================= 1. 專注力與反應抑制 =================
+    let gngStep = 0;
+    const gngTotal = 5;
+    let gngState = 'wait';
+    let gngStartTime = 0;
+    let gngTimes = [];
+    let gngErrors = 0;
+
+    function initGoNoGo() {
+      gngStep = 0;
+      gngTimes = [];
+      gngErrors = 0;
+      document.getElementById('gng-action-btn').classList.remove('hidden');
+      document.getElementById('gng-retry-btn').classList.add('hidden');
+      switchScreen('screen-gonogo');
+      nextGoNoGo();
+    }
+
+    function nextGoNoGo() {
+      if (gngStep >= gngTotal) {
+        const avg = gngTimes.length > 0
+          ? (gngTimes.reduce((a, b) => a + b, 0) / gngTimes.length).toFixed(2)
+          : '無有效點擊';
+        const summary = `平均反應 ${avg} 秒，誤按 ${gngErrors} 次`;
+        document.getElementById('gng-circle').className = 'signal-box sig-wait';
+        document.getElementById('gng-circle').innerText = '完成';
+        document.getElementById('gng-msg').innerText = `練習完成！${summary}`;
+        document.getElementById('gng-action-btn').classList.add('hidden');
+        document.getElementById('gng-retry-btn').classList.remove('hidden');
+        speak(`練習完成，平均反應 ${avg} 秒`);
+        saveObservation('專注與抑制', summary);
+        return;
+      }
+
+      gngStep++;
+      gngState = 'wait';
+      document.getElementById('gng-progress').innerText = `第 ${gngStep} / ${gngTotal} 題｜只有「綠色通行」才按`;
+      const circle = document.getElementById('gng-circle');
+      circle.className = 'signal-box sig-wait';
+      circle.innerText = '請稍等';
+      document.getElementById('gng-msg').innerText = '請專心看圓圈顏色...';
+
+      const delay = Math.floor(Math.random() * 1400) + 1100;
+      activeTimer = setTimeout(() => {
+        let mode = 'go';
+        if (gngStep === 2) mode = 'stop';
+        else if (gngStep === 4) mode = 'warn';
+        else {
+          const r = Math.random();
+          if (r < 0.5) mode = 'go';
+          else if (r < 0.75) mode = 'stop';
+          else mode = 'warn';
+        }
+
+        if (mode === 'go') {
+          gngState = 'go';
+          circle.className = 'signal-box sig-go';
+          circle.innerText = '綠色通行';
+          document.getElementById('gng-msg').innerText = '請按下方按鈕！';
+          gngStartTime = performance.now();
+          speak('綠色通行');
+        } else if (mode === 'stop') {
+          gngState = 'stop';
+          circle.className = 'signal-box sig-stop';
+          circle.innerText = '紅色停下';
+          document.getElementById('gng-msg').innerText = '紅燈不能按喔！請忍住 2 秒...';
+          speak('紅色停下，不要按');
+          activeTimer = setTimeout(() => {
+            if (gngState === 'stop') {
+              document.getElementById('gng-msg').innerText = '很好！成功忍住沒按。';
+              activeTimer = setTimeout(nextGoNoGo, 850);
+            }
+          }, 2000);
+        } else {
+          gngState = 'warn';
+          circle.className = 'signal-box sig-warn';
+          circle.innerText = '黃色注意';
+          document.getElementById('gng-msg').innerText = '黃燈干擾，也不要按喔！請等 2 秒...';
+          speak('黃色注意，不要按');
+          activeTimer = setTimeout(() => {
+            if (gngState === 'warn') {
+              document.getElementById('gng-msg').innerText = '很棒！黃燈干擾也忍住了。';
+              activeTimer = setTimeout(nextGoNoGo, 850);
+            }
+          }, 2000);
+        }
+      }, delay);
+    }
+
+    function pressGoNoGo() {
+      if (gngState === 'go') {
+        const elapsedMs = performance.now() - gngStartTime;
+        if (elapsedMs < 250) return; // 防連點冷卻
+        const sec = (elapsedMs / 1000).toFixed(2);
+        gngTimes.push(parseFloat(sec));
+        gngState = 'wait';
+        document.getElementById('gng-msg').innerText = `反應時間：${sec} 秒`;
+        activeTimer = setTimeout(nextGoNoGo, 750);
+      } else if (gngState === 'stop' || gngState === 'warn') {
+        gngErrors++;
+        const label = gngState === 'stop' ? '紅燈' : '黃燈';
+        gngState = 'wait';
+        clearTimeout(activeTimer);
+        document.getElementById('gng-msg').innerText = `哎呀，${label}是干擾訊號，不能按喔！`;
+        speak(`${label}不能按喔`);
+        activeTimer = setTimeout(nextGoNoGo, 1100);
+      } else {
+        document.getElementById('gng-msg').innerText = '燈號還沒亮，請再等一下！';
+      }
+    }
+
+    // ================= 2. 短期記憶順序回想 =================
+    const allLifeItems = [
+      '水杯', '鑰匙', '雨傘', '眼鏡',
+      '手錶', '毛巾', '湯匙', '帽子',
+      '拖鞋', '碗公', '茶壺', '扇子',
+      '剪刀', '鬧鐘', '報紙', '牙刷',
+      '手套', '皮夾'
+    ];
+    let targetCount = 3;
+    let currentSeq = [];
+    let userSeq = [];
+    let memStartTime = 0;
+
+    function openMemorySetup() {
+      clearTimeout(activeTimer);
+      switchScreen('screen-memory');
+      document.getElementById('mem-cards').classList.remove('hidden');
+      document.getElementById('mem-cards').innerText = '準備出題';
+      document.getElementById('mem-start-btn').classList.remove('hidden');
+      document.getElementById('mem-start-btn').innerText = '開始出題';
+      document.getElementById('mem-options').classList.add('hidden');
+      document.getElementById('mem-status').innerText = '';
+      document.getElementById('mem-instruction').innerText = `目前設定記 ${targetCount} 個物品，按「開始出題」：`;
+    }
+
+    function setMemoryCount(count) {
+      targetCount = count;
+      document.getElementById('lvl-3').classList.toggle('active', count === 3);
+      document.getElementById('lvl-4').classList.toggle('active', count === 4);
+      openMemorySetup();
+    }
+
+    function runMemoryRound() {
+      clearTimeout(activeTimer);
+      const shuffled = [...allLifeItems].sort(() => Math.random() - 0.5);
+      currentSeq = shuffled.slice(0, targetCount);
+      userSeq = [];
+
+      document.getElementById('mem-start-btn').classList.add('hidden');
+      document.getElementById('mem-options').classList.add('hidden');
+      document.getElementById('mem-status').innerText = '';
+
+      const showSec = targetCount === 3 ? 3.5 : 4.5;
+      document.getElementById('mem-instruction').innerText = `請記住這 ${targetCount} 個物品的順序（${showSec} 秒後隱藏）：`;
+
+      const cards = document.getElementById('mem-cards');
+      cards.classList.remove('hidden');
+      cards.innerText = currentSeq.join(' ➔ ');
+      speak(`請記住順序：${currentSeq.join('、')}`);
+
+      activeTimer = setTimeout(() => {
+        cards.classList.add('hidden');
+        document.getElementById('mem-instruction').innerText = `請依照剛剛看到的順序，依序點選 ${targetCount} 個物品：`;
+        renderMemoryOptions(shuffled.slice(targetCount, targetCount + 3));
+        memStartTime = performance.now();
+      }, showSec * 1000);
+    }
+
+    function renderMemoryOptions(distractors) {
+      const box = document.getElementById('mem-options');
+      box.classList.remove('hidden');
+      const pool = [...currentSeq, ...distractors].sort(() => Math.random() - 0.5);
+      box.innerHTML = pool.map(item =>
+        `<button class="item-btn" onclick="pickMemoryItem(this, '${item}')">${item}</button>`
+      ).join('');
+    }
+
+    function pickMemoryItem(btn, item) {
+      if (userSeq.length >= currentSeq.length || btn.classList.contains('chosen')) return;
+      userSeq.push(item);
+      btn.classList.add('chosen');
+      document.getElementById('mem-status').innerText = `已選順序：${userSeq.join(' ➔ ')}`;
+
+      if (userSeq.length === currentSeq.length) {
+        const spent = ((performance.now() - memStartTime) / 1000).toFixed(1);
+        const isCorrect = userSeq.every((val, idx) => val === currentSeq[idx]);
+        const resultText = isCorrect
+          ? `順序完全正確！（${targetCount} 項，花費 ${spent} 秒）`
+          : `正確順序是：${currentSeq.join(' ➔ ')}（花費 ${spent} 秒）`;
+        document.getElementById('mem-status').innerText = resultText;
+        document.getElementById('mem-start-btn').classList.remove('hidden');
+        document.getElementById('mem-start-btn').innerText = '再出一題';
+        speak(isCorrect ? '順序完全正確，很棒喔！' : '沒關係，可以再出一題練習');
+        saveObservation('短期順序記憶', `${targetCount}項｜${isCorrect ? '全部正確' : '順序有誤'}，耗時 ${spent} 秒`);
+      }
+    }
+
+    // ================= 3. 執行功能與生活分類（10 組情境） =================
+    const categoryTasks = [
+      {
+        scene: '早上刷牙洗臉',
+        title: '請選出 2 個「早上刷牙洗臉」會用到的物品：',
+        correct: ['牙刷', '毛巾'],
+        options: ['牙刷', '鍋鏟', '毛巾', '雨衣']
+      },
+      {
+        scene: '下雨天出門',
+        title: '請選出 2 個「下雨天出門」會用到的物品：',
+        correct: ['雨傘', '雨衣'],
+        options: ['枕頭', '雨傘', '碗筷', '雨衣']
+      },
+      {
+        scene: '準備吃飯用餐',
+        title: '請選出 2 個「準備吃飯用餐」會用到的物品：',
+        correct: ['碗筷', '湯匙'],
+        options: ['牙膏', '碗筷', '拖鞋', '湯匙']
+      },
+      {
+        scene: '晚上睡覺休息',
+        title: '請選出 2 個「晚上睡覺休息」會用到的物品：',
+        correct: ['枕頭', '棉被'],
+        options: ['枕頭', '鑰匙', '棉被', '雨傘']
+      },
+      {
+        scene: '出門買菜購物',
+        title: '請選出 2 個「出門買菜購物」會用到的物品：',
+        correct: ['購物袋', '錢包'],
+        options: ['購物袋', '牙刷', '錢包', '枕頭']
+      },
+      {
+        scene: '泡茶喝水休息',
+        title: '請選出 2 個「泡茶喝水休息」會用到的物品：',
+        correct: ['茶壺', '水杯'],
+        options: ['茶壺', '雨衣', '水杯', '拖鞋']
+      },
+      {
+        scene: '洗衣服晾衣服',
+        title: '請選出 2 個「洗衣服晾衣服」會用到的物品：',
+        correct: ['洗衣精', '曬衣夾'],
+        options: ['洗衣精', '剪刀', '曬衣夾', '茶杯']
+      },
+      {
+        scene: '出門鎖門帶鑰匙',
+        title: '請選出 2 個「出門鎖門與隨身攜帶」會用到的物品：',
+        correct: ['鑰匙', '手錶'],
+        options: ['鑰匙', '棉被', '手錶', '鍋鏟']
+      },
+      {
+        scene: '看報紙與看時間',
+        title: '請選出 2 個「看報紙與看時間」相關的日常物品：',
+        correct: ['報紙', '鬧鐘'],
+        options: ['報紙', '雨傘', '鬧鐘', '牙刷']
+      },
+      {
+        scene: '天氣轉涼保暖',
+        title: '請選出 2 個「天氣轉涼保暖」會用到的物品：',
+        correct: ['帽子', '手套'],
+        options: ['帽子', '湯匙', '手套', '剪刀']
+      }
+    ];
+
+    let activeCatTask = null;
+    let catPicked = [];
+    let catStartTime = 0;
+
+    function initCategory() {
+      switchScreen('screen-category');
+      activeCatTask = categoryTasks[Math.floor(Math.random() * categoryTasks.length)];
+      catPicked = [];
+      document.getElementById('cat-question').innerText = activeCatTask.title;
+      document.getElementById('cat-status').innerText = '請點選 2 個物品';
+      document.getElementById('cat-next-btn').classList.add('hidden');
+
+      const box = document.getElementById('cat-options');
+      const shuffledOpts = [...activeCatTask.options].sort(() => Math.random() - 0.5);
+      box.innerHTML = shuffledOpts.map(opt =>
+        `<button class="item-btn" onclick="pickCategoryItem(this, '${opt}')">${opt}</button>`
+      ).join('');
+      speak(activeCatTask.title);
+      catStartTime = performance.now();
+    }
+
+    function pickCategoryItem(btn, item) {
+      if (catPicked.length >= 2 || btn.classList.contains('chosen')) return;
+      catPicked.push(item);
+      btn.classList.add('chosen');
+
+      if (catPicked.length === 1) {
+        document.getElementById('cat-status').innerText = `已選 1 個（${item}），再選 1 個`;
+        return;
+      }
+
+      const spent = ((performance.now() - catStartTime) / 1000).toFixed(1);
+      const isMatch =
+        activeCatTask.correct.includes(catPicked[0]) &&
+        activeCatTask.correct.includes(catPicked[1]) &&
+        catPicked[0] !== catPicked[1];
+
+      const msg = isMatch
+        ? `答對了！這兩樣符合「${activeCatTask.scene}」（${spent} 秒）`
+        : `這題「${activeCatTask.scene}」建議選：${activeCatTask.correct.join('、')}（${spent} 秒）`;
+
+      document.getElementById('cat-status').innerText = msg;
+      document.getElementById('cat-next-btn').classList.remove('hidden');
+      speak(isMatch ? '答對了，很棒喔！' : '這題可以再看看生活情境');
+      saveObservation('生活分類', `${activeCatTask.scene}｜${isMatch ? '正確' : '需再練習'}（${spent}秒）`);
+    }
+
+    // ================= 4. 生活觀察（AD-8）、畫鐘留存與行事曆提醒 =================
+    const ad8Items = [
+      '判斷力困難（例如容易受騙、理財或購物決策不恰當）',
+      '對原本感興趣的活動或嗜好明顯減少興趣',
+      '重複問相同的問題、說相同的事或講相同的故事',
+      '學習使用工具、家電或新設備有困難',
+      '忘記正確的月份或年份',
+      '處理複雜的財務或帳單有困難',
+      '記住約會或聚會時間有困難',
+      '持續出現思考或記憶方面的困擾'
+    ];
+
+    function renderAd8List() {
+      const wrap = document.getElementById('ad8-list');
+      wrap.innerHTML = ad8Items.map((txt, idx) =>
+        `<label class="ad8-item"><input type="checkbox" class="ad8-cb" onchange="updateAd8Count()"><span>${idx + 1}. ${txt}</span></label>`
+      ).join('');
+      updateAd8Count();
+    }
+
+    function updateAd8Count() {
+      const count = document.querySelectorAll('.ad8-cb:checked').length;
+      document.getElementById('ad8-count-text').innerText = `目前勾選：${count} / 8 項`;
+      const note = document.getElementById('ad8-note');
+      if (count >= 2) {
+        note.classList.remove('hidden');
+        note.innerText = `本次勾選 ${count} 項有改變。建議整理具體生活例子，考慮安排神經內科、精神科、老年醫學科或記憶門診由醫師評估（僅供觀察參考，非醫療診斷）。`;
+      } else {
+        note.classList.add('hidden');
+      }
+    }
+
+    function saveAd8Log() {
+      const count = document.querySelectorAll('.ad8-cb:checked').length;
+      saveObservation('AD-8 觀察', `勾選 ${count} / 8 項`);
+      alert(`已記錄本次生活觀察（勾選 ${count} / 8 項）。`);
+    }
+
+    // 畫鐘 Canvas
+    const clockCanvas = document.getElementById('clock-canvas');
+    const clockCtx = clockCanvas.getContext('2d');
+    clockCtx.lineWidth = 3;
+    clockCtx.lineCap = 'round';
+    clockCtx.strokeStyle = '#1A252F';
+    let isDrawingClock = false;
+
+    function getClockPoint(e) {
+      const rect = clockCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * clockCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * clockCanvas.height
+      };
+    }
+
+    function startClockDraw(e) {
+      e.preventDefault();
+      isDrawingClock = true;
+      const pt = getClockPoint(e);
+      clockCtx.beginPath();
+      clockCtx.moveTo(pt.x, pt.y);
+    }
+
+    function moveClockDraw(e) {
+      if (!isDrawingClock) return;
+      e.preventDefault();
+      const pt = getClockPoint(e);
+      clockCtx.lineTo(pt.x, pt.y);
+      clockCtx.stroke();
+    }
+
+    function stopClockDraw() {
+      isDrawingClock = false;
+    }
+
+    clockCanvas.addEventListener('mousedown', startClockDraw);
+    clockCanvas.addEventListener('mousemove', moveClockDraw);
+    window.addEventListener('mouseup', stopClockDraw);
+    clockCanvas.addEventListener('touchstart', startClockDraw, { passive: false });
+    clockCanvas.addEventListener('touchmove', moveClockDraw, { passive: false });
+    window.addEventListener('touchend', stopClockDraw);
+
+    function clearClockCanvas() {
+      clockCtx.clearRect(0, 0, clockCanvas.width, clockCanvas.height);
+    }
+
+    function saveClockLog() {
+      const dataUrl = clockCanvas.toDataURL('image/png');
+      const d = new Date();
+      const stamp = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      try {
+        const clocks = JSON.parse(localStorage.getItem('cog_clock_logs') || '[]');
+        clocks.unshift({ time: stamp, img: dataUrl });
+        localStorage.setItem('cog_clock_logs', JSON.stringify(clocks.slice(0, 6)));
+      } catch (e) {}
+      saveObservation('畫鐘留存', '已留存一張時鐘手繪圖（11:10）');
+      renderClockGallery();
+      alert('已儲存這張時鐘圖。');
+    }
+
+    function renderClockGallery() {
+      const box = document.getElementById('clock-gallery');
+      const clocks = JSON.parse(localStorage.getItem('cog_clock_logs') || '[]');
+      box.innerHTML = clocks.map(c =>
+        `<div class="clock-thumb"><img src="${c.img}" alt="畫鐘紀錄"><div>${c.time}</div></div>`
+      ).join('');
+    }
+
+    function downloadDailyIcs() {
+      const timeVal = document.getElementById('ics-time').value || '09:30';
+      const [hh, mm] = timeVal.split(':');
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const dtStart = `${y}${m}${d}T${hh}${mm}00`;
+      const dtEnd = `${y}${m}${d}T${hh}${mm}05`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DailyCogPlatform//ZH',
+        'BEGIN:VEVENT',
+        `UID:daily-cog-${Date.now()}`,
+        `DTSTART;TZID=Asia/Taipei:${dtStart}`,
+        `DTEND;TZID=Asia/Taipei:${dtEnd}`,
+        'RRULE:FREQ=DAILY',
+        'SUMMARY:每日動動腦小練習',
+        'DESCRIPTION:進行今日日常認知小練習，保持輕鬆節奏即可。',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'daily-cog-reminder.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openObserve() {
+      switchScreen('screen-observe');
+      if (!document.getElementById('ad8-list').innerHTML) renderAd8List();
+      renderClockGallery();
+    }
+
+    // ================= 5. 日常觀察紀錄表 =================
+    function showRecords() {
+      switchScreen('screen-records');
+      const box = document.getElementById('record-list');
+      const list = JSON.parse(localStorage.getItem('cog_obs_logs') || '[]');
+      if (list.length === 0) {
+        box.innerHTML = '<div class="record-item">目前尚無紀錄，完成練習或觀察後會顯示在這裡。</div>';
+        return;
+      }
+      box.innerHTML = list.map(item =>
+        `<div class="record-item"><strong>${item.time}</strong>｜[${item.type}] ${item.detail}</div>`
+      ).join('');
+    }
+
+    function exportRecordsJson() {
+      const data = localStorage.getItem('cog_obs_logs') || '[]';
+      const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cog-observation-logs.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearRecords() {
+      localStorage.removeItem('cog_obs_logs');
+      showRecords();
+    }
+  </script>
+</body>
+</html>
