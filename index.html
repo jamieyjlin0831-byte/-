@@ -5,6 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>長輩日常認知能力觀察平台</title>
   <style>
+    <div id="status">未連線</div>
+<input id="espIp" placeholder="例如 192.168.1.50" />
+<button id="connectBtn">連線 ESP32</button>
+<button id="exportBtn">匯出 CSV</button>
+<ul id="logList"></ul>
+
+<script>
+  const STORAGE_KEY = "cog_button_logs_v1";
+  let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  let ws = null;
+
+  const statusEl = document.getElementById("status");
+  const logListEl = document.getElementById("logList");
+
+  function renderLogs() {
+    logListEl.innerHTML = logs.map(item =>
+      `<li>[${item.time}] 按鈕 ${item.button}（${item.action}）</li>`
+    ).join("");
+  }
+
+  function addLog(button, action) {
+    logs.unshift({
+      time: new Date().toLocaleString("zh-TW"),
+      button,
+      action
+    });
+    logs = logs.slice(0, 500);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    renderLogs();
+  }
+
+  document.getElementById("connectBtn").onclick = () => {
+    const ip = document.getElementById("espIp").value.trim();
+    if (!ip) return;
+    if (ws) ws.close();
+
+    ws = new WebSocket(`ws://${ip}:81`);
+    statusEl.textContent = "連線中...";
+
+    ws.onopen = () => { statusEl.textContent = `已連線 (${ip})`; };
+    ws.onclose = () => { statusEl.textContent = "已斷線，請檢查 Wi-Fi 或 IP"; };
+    ws.onerror = () => { statusEl.textContent = "連線失敗"; };
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        addLog(data.button ?? "?", data.action ?? event.data);
+      } catch {
+        addLog("RAW", event.data);
+      }
+    };
+  };
+
+  document.getElementById("exportBtn").onclick = () => {
+    const csv = ["時間,按鈕,動作", ...logs.map(r => `"${r.time}","${r.button}","${r.action}"`)].join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "button_logs.csv";
+    a.click();
+  };
+
+  renderLogs();
+</script>
     * {
       box-sizing: border-box;
       margin: 0;
